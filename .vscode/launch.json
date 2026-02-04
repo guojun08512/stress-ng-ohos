@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/guojun/Documents/zksd_source/code/stress-ng",
+      "program": "/Users/guojun/Documents/zksd_source/code/stress-ng/build/Debug/outDebug"
+    }
+  ]
+}

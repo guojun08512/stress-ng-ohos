@@ -20,6 +20,22 @@
 #ifndef STRESS_NG_H
 #define STRESS_NG_H
 
+/* 直接在 stress-ng.h 最顶部 */
+#if defined(__linux__) && !defined(__GLIBC__) 
+/* 这通常意味着是 musl 环境，如 OpenHarmony 或 Alpine */
+#ifndef _LINUX_SOCKET_H
+#define _LINUX_SOCKET_H
+#define _LINUX_SYSINFO_H
+#define _LINUX_IF_H
+#define _LINUX_IN_H
+#define __UAPI_DEF_SOCKADDR_STORAGE 0
+#define __UAPI_DEF_SYSINFO 0
+
+#include <sys/socket.h>
+#include <sys/sysinfo.h>
+#endif
+#endif
+
 #include "config.h"
 
 #ifndef _GNU_SOURCE

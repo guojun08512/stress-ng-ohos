@@ -17,20 +17,27 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  *
  */
+
+#define _LINUX_SOCKET_H
+#define _STRUCT_SOCKADDR_STORAGE
+#define __UAPI_DEF_SOCKADDR_STORAGE 0
+
 #include "stress-ng.h"
 #include "core-attribute.h"
 #include "core-builtin.h"
 
+/* 1. 先包含用户态 socket 头文件 */
 #include <sys/socket.h>
 
+/* 2. 这里的顺序非常重要：必须在包含 linux/if_alg.h 之前定义这些宏 */
 #if defined(HAVE_LINUX_IF_ALG_H)
 #include <linux/if_alg.h>
 #endif
 
+/* 3. 彻底注销掉对 linux/socket.h 的再次包含，或者确保宏能拦截它 */
 #if defined(HAVE_LINUX_SOCKET_H)
-#include <linux/socket.h>
+#undef HAVE_LINUX_SOCKET_H  // 强制不包含内核版本的 socket.h
 #endif
-
 #define ALLOC_SLOP	(64)
 
 typedef enum {
